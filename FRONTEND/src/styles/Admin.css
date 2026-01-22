@@ -1,0 +1,304 @@
+/* frontend/src/styles/Admin.css */
+
+/* --- Global Admin Styles --- */
+:root {
+    /* Google-like Color Palette */
+    --admin-primary-blue: #4285F4; /* Google Blue */
+    --admin-accent-green: #34A853; /* Google Green */
+    --admin-accent-yellow: #FBBC05; /* Google Yellow */
+    --admin-accent-red: #EA4335; /* Google Red */
+    --admin-text-dark: #202124; /* Almost black */
+    --admin-text-medium: #5F6368; /* Dark grey */
+    --admin-text-light: #777;
+    --admin-background-light: #F8F9FA; /* Light grey/off-white */
+    --admin-background-white: #FFFFFF;
+    --admin-border-color: #DADCE0; /* Light grey border */
+    --admin-shadow-light: rgba(0, 0, 0, 0.1);
+    --admin-shadow-medium: rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Roboto', 'Arial', sans-serif; /* Roboto is a Google font */
+    margin: 0;
+    padding: 0;
+    background-color: var(--admin-background-light);
+    color: var(--admin-text-dark);
+    line-height: 1.6;
+}
+
+/* Basic Container for Admin Content */
+.admin-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--admin-background-white);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--admin-shadow-light);
+}
+
+/* Headings */
+.admin-container h1 {
+    font-size: 2.5em;
+    color: var(--admin-primary-blue);
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 500; /* Roboto Medium */
+}
+
+.admin-container h2 {
+    font-size: 1.8em;
+    color: var(--admin-text-dark);
+    margin-top: 35px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--admin-border-color);
+    padding-bottom: 10px;
+    font-weight: 500;
+}
+
+.admin-container h3 {
+    font-size: 1.4em;
+    color: var(--admin-text-medium);
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+/* Paragraphs */
+.admin-container p {
+    margin-bottom: 15px;
+}
+
+/* --- Forms (AdminProjectForm) --- */
+.admin-form-group {
+    margin-bottom: 20px;
+}
+
+.admin-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--admin-text-medium);
+}
+
+.admin-form-group input[type="text"],
+.admin-form-group input[type="email"],
+.admin-form-group input[type="password"],
+.admin-form-group input[type="number"],
+.admin-form-group textarea,
+.admin-form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--admin-border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    color: var(--admin-text-dark);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-form-group input:focus,
+.admin-form-group textarea:focus,
+.admin-form-group select:focus {
+    border-color: var(--admin-primary-blue);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.2); /* Light blue focus ring */
+}
+
+.admin-form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* --- Buttons --- */
+.admin-button {
+    display: inline-block;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.admin-button-primary {
+    background-color: var(--admin-primary-blue);
+    color: var(--admin-background-white);
+}
+
+.admin-button-primary:hover {
+    background-color: #357ae8; /* Slightly darker blue */
+    box-shadow: 0 2px 6px var(--admin-shadow-light);
+}
+
+.admin-button-secondary {
+    background-color: var(--admin-background-white);
+    color: var(--admin-text-medium);
+    border: 1px solid var(--admin-border-color);
+}
+
+.admin-button-secondary:hover {
+    background-color: #F0F0F0;
+    box-shadow: 0 1px 3px var(--admin-shadow-light);
+}
+
+.admin-button-danger {
+    background-color: var(--admin-accent-red);
+    color: var(--admin-background-white);
+}
+
+.admin-button-danger:hover {
+    background-color: #d13a2f; /* Slightly darker red */
+    box-shadow: 0 2px 6px var(--admin-shadow-light);
+}
+
+/* Button Group (for actions like Save, Cancel) */
+.admin-button-group {
+    display: flex;
+    gap: 15px; /* Space between buttons */
+    justify-content: flex-end; /* Align buttons to the right */
+    margin-top: 30px;
+}
+
+/* --- Tables (AdminProjectManagement, AdminBlogManagement) --- */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background-color: var(--admin-background-white);
+    border-radius: 8px;
+    overflow: hidden; /* For rounded corners with borders */
+    box-shadow: 0 2px 8px var(--admin-shadow-light);
+}
+
+.admin-table thead {
+    background-color: var(--admin-primary-blue);
+    color: var(--admin-background-white);
+}
+
+.admin-table th {
+    padding: 15px 20px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.95em;
+}
+
+.admin-table tbody tr {
+    border-bottom: 1px solid var(--admin-border-color);
+    transition: background-color 0.2s ease;
+}
+
+.admin-table tbody tr:last-child {
+    border-bottom: none; /* No border for the last row */
+}
+
+.admin-table tbody tr:hover {
+    background-color: #F0F6FF; /* Light blue hover for rows */
+}
+
+.admin-table td {
+    padding: 15px 20px;
+    color: var(--admin-text-medium);
+    font-size: 0.9em;
+}
+
+/* Table Action Buttons */
+.admin-table-actions {
+    display: flex;
+    gap: 8px; /* Space between action buttons in a table cell */
+}
+
+.admin-table-actions .admin-button {
+    padding: 8px 12px;
+    font-size: 0.85em;
+    border-radius: 4px;
+}
+
+/* Status Badges (Example for blog post status or project status) */
+.admin-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--admin-background-white);
+}
+
+.admin-badge-published {
+    background-color: var(--admin-accent-green);
+}
+
+.admin-badge-draft {
+    background-color: var(--admin-accent-yellow);
+    color: var(--admin-text-dark); /* Yellow needs dark text */
+}
+
+.admin-badge-pending {
+    background-color: var(--admin-primary-blue);
+}
+
+.admin-badge-deleted {
+    background-color: var(--admin-accent-red);
+}
+
+/* --- General Card/Panel Style (can be used for individual sections) --- */
+.admin-card {
+    background-color: var(--admin-background-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px var(--admin-shadow-light);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .admin-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+
+    .admin-container h1 {
+        font-size: 2em;
+    }
+
+    .admin-table, .admin-button-group {
+        overflow-x: auto; /* Allow horizontal scrolling for tables on small screens */
+    }
+
+    .admin-table thead, .admin-table tbody, .admin-table th, .admin-table td, .admin-table tr {
+        display: block; /* Stack table elements on small screens */
+    }
+
+    .admin-table thead tr {
+        position: absolute;
+        top: -9999px; /* Hide table headers */
+        left: -9999px;
+    }
+
+    .admin-table tr {
+        border: 1px solid var(--admin-border-color);
+        margin-bottom: 10px;
+    }
+
+    .admin-table td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%; /* Space for pseudo-elements */
+        text-align: right;
+    }
+
+    .admin-table td:before {
+        content: attr(data-label); /* Use data-label for mobile headers */
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--admin-primary-blue);
+    }
+}

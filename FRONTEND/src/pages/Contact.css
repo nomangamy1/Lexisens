@@ -1,0 +1,400 @@
+/* ===================================== */
+/* Global Variables (can be in App.css)  */
+/* ===================================== */
+:root {
+    --primary-color: #007bff;
+    --primary-dark: #0056b3;
+    --secondary-color: #28a745;
+    --secondary-dark: #218838;
+    --text-dark: #333;
+    --text-light: #666;
+    --background-light: #f8f9fa;
+    --background-white: #ffffff;
+    --border-color: #dcdfe6; /* Light grey for inputs/borders */
+    --error-color: #dc3545;
+    --success-color: #28a745;
+    --loading-color: #ffc107; /* Amber for loading */
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* ===================================== */
+/* Contact Section Layout                */
+/* ===================================== */
+.contact {
+    padding: 60px 0; /* Top/bottom padding for the entire section */
+    background-color: var(--background-light);
+    color: var(--text-dark);
+}
+
+.contact .container {
+    max-width: 1200px; /* Max width for content to keep it readable */
+    margin: 0 auto; /* Center the container */
+    padding: 0 20px; /* Horizontal padding for smaller screens */
+    box-sizing: border-box; /* Include padding in element's total width */
+}
+
+.contact h1 {
+    font-family: var(--font-heading);
+    font-size: 3em;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.contact .intro-text {
+    font-size: 1.1em;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 40px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+}
+
+/* Main layout for info and form sections */
+.contact .content-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default to single column on small screens */
+    gap: 40px; /* Space between sections */
+    margin-top: 40px;
+}
+
+/* Desktop layout: two columns */
+@media (min-width: 768px) {
+    .contact .content-grid {
+        grid-template-columns: 1fr 2fr; /* Info section on left (1 part), Form on right (2 parts) */
+        align-items: start; /* Align content to the top */
+    }
+}
+
+
+/* ===================================== */
+/* Contact Info Section                  */
+/* ===================================== */
+.contact-info-section {
+    background-color: var(--background-white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.contact-info-section h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.contact-info-section p {
+    font-size: 1em;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    display: flex; /* For icon and text alignment */
+    align-items: center;
+    gap: 10px; /* Space between icon and text */
+}
+
+.contact-info-section p i {
+    color: var(--primary-color);
+    font-size: 1.2em;
+    width: 25px; /* Fixed width for icon to align text */
+    text-align: center;
+}
+
+.contact-info-section a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info-section a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+/* ===================================== */
+/* Contact Form Section                  */
+/* ===================================== */
+.contact-form-section {
+    background-color: var(--background-white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.contact-form-section h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.contact-form-section form {
+    display: grid;
+    grid-template-columns: 1fr; /* Default to single column for form fields */
+    gap: 20px; /* Space between form groups */
+}
+
+/* Desktop layout for form fields: two columns for some */
+@media (min-width: 600px) {
+    .contact-form-section form {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Auto-fit into 2 columns */
+    }
+    .contact-form-section .form-group:nth-of-type(1), /* Name */
+    .contact-form-section .form-group:nth-of-type(2), /* Email */
+    .contact-form-section .form-group:nth-of-type(3), /* Company */
+    .contact-form-section .form-group:nth-of-type(4) { /* Subject */
+        grid-column: span 1; /* These fields take one column */
+    }
+    .contact-form-section .form-group:nth-of-type(5), /* Message */
+    .contact-form-section .submit-button {
+        grid-column: 1 / -1; /* These elements span all columns */
+    }
+}
+
+
+.form-group {
+    margin-bottom: 0; /* Reset default margin, as gap handles spacing */
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.95em;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"], /* Corrected type for phone */
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* Include padding in element's total width */
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical; /* Allow vertical resizing only */
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+    outline: none;
+    background-color: var(--background-white);
+}
+
+.submit-button {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    width: auto; /* Allow button to size based on content */
+    margin-top: 10px; /* Space above the button */
+    justify-self: center; /* Center button in its grid cell */
+    min-width: 200px;
+}
+
+.submit-button:hover:not(:disabled) {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+}
+
+.submit-button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ===================================== */
+/* Status Messages                       */
+/* ===================================== */
+.status-message {
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.status-message.loading {
+    background-color: rgba(255, 193, 7, 0.15); /* Light amber */
+    color: var(--loading-color);
+    border: 1px solid var(--loading-color);
+}
+
+.status-message.success {
+    background-color: rgba(40, 167, 69, 0.15); /* Light green */
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.status-message.error {
+    background-color: rgba(220, 53, 69, 0.15); /* Light red */
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+}
+
+
+/* ===================================== */
+/* Social Media Links                    */
+/* ===================================== */
+.social-media-links {
+    background-color: var(--background-white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    margin-top: 40px; /* Space above this section */
+}
+
+.social-media-links h2 {
+    font-family: var(--font-heading);
+    font-size: 1.8em;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    display: inline-block; /* Make border fit content */
+}
+
+.social-media-links a {
+    display: inline-flex; /* Align icon and text */
+    align-items: center;
+    gap: 8px;
+    margin: 0 15px; /* Space between links */
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 1.1em;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.social-media-links a i {
+    font-size: 1.4em;
+    &.fa-linkedin { color: #0077B5; }
+    &.fa-twitter { color: #1DA1F2; }
+    &.fa-github { color: #333; }
+}
+
+.social-media-links a:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.social-media-links a:hover i {
+    color: #ffffff; /* Change icon color on hover */
+}
+
+
+/* ===================================== */
+/* Responsive Adjustments                */
+/* ===================================== */
+@media (max-width: 992px) {
+    .contact h1 {
+        font-size: 2.5em;
+    }
+    .contact .intro-text {
+        font-size: 1em;
+    }
+    .contact-info-section h2,
+    .contact-form-section h2,
+    .social-media-links h2 {
+        font-size: 1.6em;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px 12px;
+        font-size: 0.95em;
+    }
+    .submit-button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 767px) { /* Adjust for typical mobile breakpoints */
+    .contact {
+        padding: 40px 0;
+    }
+    .contact .container {
+        padding: 0 15px;
+    }
+    .contact h1 {
+        font-size: 2em;
+    }
+    .contact .intro-text {
+        margin-bottom: 30px;
+    }
+    /* content-grid stacks naturally due to default 1fr */
+    .contact-info-section,
+    .contact-form-section,
+    .social-media-links {
+        padding: 20px;
+        margin-top: 30px; /* Adjust spacing when stacked */
+    }
+    .contact-info-section h2,
+    .contact-form-section h2,
+    .social-media-links h2 {
+        font-size: 1.4em;
+        margin-bottom: 20px;
+    }
+    .social-media-links a {
+        margin: 0 10px;
+        font-size: 1em;
+        padding: 8px 12px;
+    }
+    .social-media-links a i {
+        font-size: 1.2em;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact h1 {
+        font-size: 1.8em;
+    }
+    .contact .intro-text {
+        font-size: 0.95em;
+    }
+    .social-media-links a {
+        display: flex; /* Stack social links on very small screens */
+        justify-content: center;
+        width: 90%;
+        margin: 10px auto;
+        padding: 10px;
+    }
+    .social-media-links a i {
+        margin-right: 5px; /* Adjust spacing when stacked */
+    }
+}
