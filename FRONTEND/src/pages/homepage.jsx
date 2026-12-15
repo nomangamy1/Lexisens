@@ -12,7 +12,6 @@ function Homepage() {
     const [errorServices, setErrorServices] = useState(null);
     const [email, setEmail] = useState('');
     const [isSubscribed, setIsSubscribed] = useState(false);
-    const [errorSubscription, setErrorSubscription] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [message, setMessage] = useState('');
     useEffect(() => {
@@ -58,7 +57,6 @@ function Homepage() {
     useEffect(() => {
         if (isSubscribed) { 
             setMessage('Thank you for subscribing!');
-            setErrorSubscription(null);
             setEmail(''); 
         }
     }, [isSubscribed]);
@@ -66,14 +64,13 @@ function Homepage() {
     const handleEmailChange = (e) => {
         setEmail(e.target.value);
         setMessage('');
-        setErrorSubscription(null);
         setIsSubscribed(false);
     };
 
     const handleSubscribe = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
-        setErrorSubscription(null);
+        setMessage('');
         setMessage('');
 
         try {
@@ -84,8 +81,6 @@ function Homepage() {
                 },
                 body: JSON.stringify({ email, endpoint: 'lexisens-newsletter' }),
             });
-            const responseData = await response.json();
-
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -93,7 +88,6 @@ function Homepage() {
             setIsSubscribed(true);
         } catch (err) {
             console.error("Failed to subscribe:", err);
-            setErrorSubscription(err);
             setMessage(err.message || 'An error occurred while subscribing.');
             setIsSubscribed(false);
         } finally {

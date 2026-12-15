@@ -70,9 +70,6 @@ def lexisens():
                     is_Admin=True
                 )
                 db.session.add(admin)
-            else:
-                admin.password_hash = generate_password_hash(admin_password)
-                admin.is_Admin = True
             db.session.commit()
 
     @app.cli.command("create-admin")

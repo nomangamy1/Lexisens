@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import AdminProjectForm from './AdminProjectForm'; 
 import {AdvancedImage } from "@cloudinary/react"; 
@@ -16,7 +16,7 @@ const AdminProjectManagement = () => {
   const navigate = useNavigate();
 
 
-  const fetchProjects = async () => {
+  const fetchProjects = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -46,11 +46,11 @@ const AdminProjectManagement = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
 
   useEffect(() => {
     fetchProjects();
-  }, [navigate]);
+  }, [fetchProjects]);
 
   const handleEditClick = (project) => {
     setEditingProject(project);

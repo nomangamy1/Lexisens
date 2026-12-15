@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import axiosInstance from './../axiosConfig';
 import { useNavigate } from 'react-router-dom';
 import './AdminLogin.css'
-import { useTheme } from '../components/ThemeContext'; 
 
 function AdminLogin() {
     const [email,setEmail] =useState('');
     const [password, setPassword]= useState('');
     const [error,setError] = useState('');
-    const { isNightMode } = useTheme();
     const navigate = useNavigate();
     const handleSubmit = async (e) => {
     e.preventDefault();
