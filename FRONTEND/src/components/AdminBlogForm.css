@@ -1,0 +1,168 @@
+.blog-admin-form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.admin-dashboard.night-mode .blog-admin-form {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.blog-admin-form-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.blog-admin-form-header h3 {
+  margin: 0 0 0.35rem;
+  color: #0f172a;
+  font-size: 1.35rem;
+}
+
+.blog-admin-form-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.admin-dashboard.night-mode .blog-admin-form-header h3,
+.admin-dashboard.night-mode .blog-form-field label {
+  color: #f8fafc;
+}
+
+.admin-dashboard.night-mode .blog-admin-form-header p,
+.admin-dashboard.night-mode .blog-form-field label span {
+  color: #94a3b8;
+}
+
+.blog-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.blog-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.blog-form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.blog-form-field label {
+  color: #334155;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.blog-form-field label span {
+  color: #64748b;
+  font-weight: 400;
+}
+
+.blog-form-field input,
+.blog-form-field textarea,
+.blog-form-field select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 0.8rem 0.9rem;
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.blog-form-field textarea {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.blog-form-field input:focus,
+.blog-form-field textarea:focus,
+.blog-form-field select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  background: #ffffff;
+}
+
+.admin-dashboard.night-mode .blog-form-field input,
+.admin-dashboard.night-mode .blog-form-field textarea,
+.admin-dashboard.night-mode .blog-form-field select {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+.blog-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+}
+
+.blog-form-submit {
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  padding: 0.8rem 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blog-form-submit:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.blog-form-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.blog-form-alert {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+}
+
+.blog-form-alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.blog-form-alert-success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+@media (max-width: 640px) {
+  .blog-admin-form {
+    padding: 1rem;
+  }
+
+  .blog-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-form-field-wide {
+    grid-column: 1;
+  }
+
+  .blog-form-actions {
+    justify-content: stretch;
+  }
+
+  .blog-form-submit {
+    width: 100%;
+  }
+}

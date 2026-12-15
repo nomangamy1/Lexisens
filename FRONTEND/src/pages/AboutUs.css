@@ -482,3 +482,23 @@
     padding: 1.5rem;
   }
 }
+
+:root[data-theme='dark'] .about-us-container,
+:root[data-theme='dark'] .content-section,
+:root[data-theme='dark'] .founder-quote {
+  background: #111827;
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .content-section,
+:root[data-theme='dark'] .founder-quote,
+:root[data-theme='dark'] .metadata-section {
+  border-color: #334155;
+}
+
+:root[data-theme='dark'] .section-title,
+:root[data-theme='dark'] .section-text,
+:root[data-theme='dark'] .quote-text,
+:root[data-theme='dark'] .author-name {
+  color: #f8fafc;
+}

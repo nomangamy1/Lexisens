@@ -74,7 +74,7 @@ const AdminProjectManagement = () => {
           }
         };
 
-        await axios.delete(`/api/admin/projects${projectId}`, config);
+        await axios.delete(`/api/admin/project/${projectId}`, config);
         alert('Project deleted successfully!');
         fetchProjects();
       } catch (err) {

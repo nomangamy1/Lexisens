@@ -1,22 +1,28 @@
-version : '3.8'
+services:
+  backend:
+    build: ./BACKEND
+    container_name: lexisens-backend
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: production
+      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-in-production}
+      SQLALCHEMY_DATABASE_URI: ${SQLALCHEMY_DATABASE_URI:-sqlite:///lexisens.db}
+      LIMITER_STORAGE_URL: ${LIMITER_STORAGE_URL:-memory://}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      CLOUD_NAME: ${CLOUD_NAME:-}
+      API_KEY: ${API_KEY:-}
+      API_SECRET: ${API_SECRET:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - ./BACKEND:/app
 
-services: 
- backend:
-  build : ./backend 
-  container_name: flask-backend 
-  ports:
-   - "5000:5000"
-  volumes:
-   - ./backend:/app
-  environment:
-   FLASK_ENV: development
-
- frontend:
-   build: ./frontend 
-   container_name : react-frontend 
-   ports:
-    - "3000:80"
-   volumes:
-    - ./frontend:/app
+  frontend:
+    build: ./FRONTEND
+    container_name: lexisens-frontend
+    ports:
+      - "3000:80"
 
 

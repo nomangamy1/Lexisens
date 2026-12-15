@@ -28,14 +28,14 @@ const AdminBlogManagement = () => {
     setLoading(true);
     setError(null);
     try {
-      const token = localStorage.getItem('access_token');
+      const token = localStorage.getItem('adminToken');
       const config = {
         headers: {
           'Authorization': `Bearer ${token}`
         }
       };
-      const response = await axios.get('api/admin/blogs', config); 
-      setBlogs(response.data.blogs || []);
+      const response = await axios.get('/api/admin/blogs', config);
+      setBlogs(Array.isArray(response.data) ? response.data : (response.data.blogs || []));
     } catch (err) {
       console.error('Error fetching blogs for admin:', err);
       setError('Failed to load blog posts for management.');
@@ -65,7 +65,7 @@ const AdminBlogManagement = () => {
     setLoading(true);
     setError(null);
     try {
-      const token = localStorage.getItem('access_token');
+      const token = localStorage.getItem('adminToken');
       if (!token) {
         setError("Authentication token not found. Please log in again.");
         setLoading(false);
@@ -79,7 +79,7 @@ const AdminBlogManagement = () => {
         }
       };
 
-      await axios.put(`api/admin/blogs/${blogId}`, editBlogData, config); 
+      await axios.put(`/api/admin/blogs/${blogId}`, editBlogData, config);
       setEditingBlogId(null);
       fetchBlogs();
     } catch (err) {
@@ -95,7 +95,7 @@ const AdminBlogManagement = () => {
       setLoading(true);
       setError(null);
       try {
-        const token = localStorage.getItem('access_token');
+        const token = localStorage.getItem('adminToken');
         if (!token) {
           setError("Authentication token not found. Please log in again.");
           setLoading(false);
@@ -108,7 +108,7 @@ const AdminBlogManagement = () => {
           }
         };
 
-        await axios.delete(`api/admin/blogs/${blogId}`, config);
+        await axios.delete(`/api/admin/blogs/${blogId}`, config);
         fetchBlogs();
       } catch (err) {
         console.error('Error deleting blog:', err);
@@ -124,7 +124,7 @@ const AdminBlogManagement = () => {
     setLoading(true);
     setError(null);
     try {
-      const token = localStorage.getItem('access_token');
+      const token = localStorage.getItem('adminToken');
       if (!token) {
         setError("Authentication token not found. Please log in again.");
         setLoading(false);
@@ -138,7 +138,7 @@ const AdminBlogManagement = () => {
         }
       };
 
-      await axios.post('api/admin/blogs', newBlogData, config);
+      await axios.post('/api/admin/blogs', newBlogData, config);
       setNewBlogData({
         title: '',
         author: '',

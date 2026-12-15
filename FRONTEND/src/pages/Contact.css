@@ -398,3 +398,32 @@
         margin-right: 5px; /* Adjust spacing when stacked */
     }
 }
+
+:root[data-theme='dark'] .contact,
+:root[data-theme='dark'] .contact .container,
+:root[data-theme='dark'] .contact-form-section {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .contact-form-section,
+:root[data-theme='dark'] .contact-info-section,
+:root[data-theme='dark'] .social-media-links {
+  background: #111827;
+  border: 1px solid #334155;
+}
+
+:root[data-theme='dark'] .contact h1,
+:root[data-theme='dark'] .contact h2,
+:root[data-theme='dark'] .contact label,
+:root[data-theme='dark'] .contact .intro-text {
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .form-group input,
+:root[data-theme='dark'] .form-group select,
+:root[data-theme='dark'] .form-group textarea {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+}

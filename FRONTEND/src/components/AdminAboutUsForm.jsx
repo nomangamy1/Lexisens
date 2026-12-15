@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axiosInstance from './../axiosConfig';
+import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './AdminAbout.css';
 
@@ -25,7 +25,7 @@ function AdminAboutUsForm() {
                 }
 
                 // Use a GET request to fetch the existing data
-                const response = await axiosInstance.get('/about', {
+                const response = await axios.get('/api/about', {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
 
@@ -66,7 +66,7 @@ function AdminAboutUsForm() {
             }
 
             // Use a PUT request to update the content
-            const response = await axiosInstance.put('/about', formData, {
+            const response = await axios.put('/api/about', formData, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }

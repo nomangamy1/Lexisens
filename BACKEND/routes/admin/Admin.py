@@ -28,7 +28,7 @@ admin_auth_bp = Blueprint('admin', __name__, url_prefix='/api/admin')
 @admin_auth_bp.route('/signin', methods=['POST'])
 def sign_in():
     data = request.get_json()
-    email = data.get('email')
+    email = data.get('email', '').strip().lower()
     password = data.get('password')
 
     if not email or not password:
@@ -58,7 +58,7 @@ def check_admin_status():
         return jsonify({"isAdmin":False,"Message":"unauthorized!!!"}),401
 
             
-@admin_blog_bp.route('/admin/blogs',methods=['GET'])
+@admin_blog_bp.route('/blogs',methods=['GET'])
 def get_all_blogs():
     blogs= Blog.query.all()
     return jsonify([blog.to_dict() for blog in blogs])
@@ -68,7 +68,7 @@ def get_blog(blog_id):
     blog = Blog.query.get_or_404(blog_id)
     return jsonify(blog.to_dict())
 
-@admin_blog_bp.route('/admin/blogs',methods=['POST'])
+@admin_blog_bp.route('/blogs',methods=['POST'])
 @admin_required
 def create_blog():
     data =request.get_json()
@@ -78,13 +78,15 @@ def create_blog():
     new_blog = Blog(title=data['title'],
                     content=data['content'],
                     author=data['author'],
+                    category=data.get('category', 'General'),
+                    image=data.get('image')
                     )
     db.session.add(new_blog)
     db.session.commit()
     return jsonify(new_blog.to_dict()), 201
 
 
-@admin_blog_bp.route('/admin/blogs/<int:Blog_id>',methods=['PUT'])
+@admin_blog_bp.route('/blogs/<int:blog_id>',methods=['PUT'])
 @admin_required
 def update_blog(blog_id):
     blog =Blog.query.get_or_404(blog_id)
@@ -96,12 +98,16 @@ def update_blog(blog_id):
         blog.content =data['content']
     if 'author' in data:
         blog.author = data['author']
+    if 'category' in data:
+        blog.category = data['category']
+    if 'image' in data:
+        blog.image = data['image']
         
     
     db.session.commit()
     return jsonify(blog.to_dict())
 
-@admin_blog_bp.route('/admin/Blogs/<int:Blog_id>',methods=['DELETE'])
+@admin_blog_bp.route('/blogs/<int:blog_id>',methods=['DELETE'])
 @admin_required
 def delete_blog(blog_id):
     blog = Blog.query.get_or_404(blog_id)
@@ -129,13 +135,13 @@ def create_project():
     if  not image_url and image :
         return jsonify({'message':'Image upload failed'}),500
     
-    new_project = Project(name =data['name'],
-    description=data['description'],
-    technology=data['technology'],
-    developer=data['developer'],
-    image =data['image'],
-    link =data['link'],
-        )
+    new_project = Project(name=data['name'],
+        description=data['description'],
+        technology=data['technology'],
+        developer=data['developer'],
+        image=image_url or data['image'],
+        link=data['link'],
+    )
     
     db.session.add(new_project)
     db.session.commit()

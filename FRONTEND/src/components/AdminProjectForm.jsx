@@ -105,7 +105,9 @@ const AdminProjectForm = ({ projectToEdit, onSuccess }) => {
       }
 
       setLoading(false);
-      onSuccess(response.data.project || response.data); 
+      if (typeof onSuccess === 'function') {
+        onSuccess(response.data.project || response.data);
+      }
     } catch (err) {
       setLoading(false);
       console.error('Project submission error:', err);

@@ -1,6 +1,6 @@
 import React from 'react';
 import './App.css';
-import {BrowserRouter as Router, Routes, Route,Link} from 'react-router-dom';
+import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Homepage from './pages/homepage';
 import AboutUs from './pages/AboutUs';
 import AdminLogin from './pages/AdminLogin';
@@ -10,7 +10,6 @@ import './styles/Admin.css';
 import BlogList from './components/BlogList'; 
 import BlogPostDetails from './components/BlogPostDetails';
 import Navbar from './components/Navbar';
-import {ThemeProvider ,useTheme } from './components/ThemeContext';
 
 import {Cloudinary} from '@cloudinary/url-gen';
 
@@ -21,7 +20,6 @@ export const cld = new Cloudinary({
 });
 
 function AppContent() {
-  const {isNightMode} = useTheme();
   return (
       <Router>
         <Navbar/>
@@ -41,11 +39,7 @@ function AppContent() {
 
 
 function  App() {
-  return (
-    <ThemeProvider>
-      <AppContent/>
-    </ThemeProvider>
-  )
+  return <AppContent />;
   
 }
 export default App;

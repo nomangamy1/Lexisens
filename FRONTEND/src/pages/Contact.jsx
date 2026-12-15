@@ -63,8 +63,8 @@ const Contact = () => {
             <div className="container">
                 <h1>Contact Us</h1>
                 <p className="intro-text">
-                    We're excited to connect with you! Whether you're a potential client, investor, or developer,
-                    Lexisens is ready to explore opportunities together.
+                    I welcome thoughtful conversations about AI, machine learning, philosophy,
+                    leadership, research, speaking, or collaboration.
                 </p>
 
                 <div className="contact-form-section">
@@ -133,11 +133,12 @@ const Contact = () => {
                                 required
                             >
                                 <option value="">Select a Subject</option>
-                                <option value="Project Inquiry">Project Inquiry</option>
-                                <option value="Investment Opportunity">Investment Opportunity</option>
-                                <option value="Partnership Proposal">Partnership Proposal</option>
+                                <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                                <option value="Philosophy & Ethics">Philosophy &amp; Ethics</option>
+                                <option value="Leadership">Leadership</option>
+                                <option value="Speaking or Writing">Speaking or Writing</option>
+                                <option value="Collaboration">Collaboration</option>
                                 <option value="General Inquiry">General Inquiry</option>
-                                <option value="Career Opportunities">Career Opportunities</option>
                             </select>
                         </div>
 

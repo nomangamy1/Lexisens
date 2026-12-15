@@ -1,19 +1,16 @@
-FROM node:18 as build-stage 
+FROM node:18 AS build-stage
 
-COPY package*.json  ./
-
-RUN npm install 
-
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
 
 COPY . .
+RUN npm run build
 
-RUN npm run build 
+FROM nginx:alpine
 
-FROM nginx:alpine 
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build-stage /app/build /usr/share/nginx/html
 
-
-COPY --from=build-stage /app/builf /usr/share/nginx/html 
-
-
-EXPOSE 80  
+EXPOSE 80
 

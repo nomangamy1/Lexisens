@@ -7,7 +7,7 @@ from models import db
 from models.contactMessage import Contact
 
 contact_bp =Blueprint('contact',__name__,url_prefix ='/api')
-@contact_bp.route('/contact',methods=['blog'])
+@contact_bp.route('/contact',methods=['POST'])
 def Contact_form():
     data =request.get_json()
     

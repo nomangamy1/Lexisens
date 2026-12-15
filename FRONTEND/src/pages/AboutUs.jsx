@@ -9,7 +9,7 @@ const AboutUs = () => {
     useEffect(() => {
         const fetchAboutContent = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/about');
+                const response = await fetch('/api/about');
                 
                 if (!response.ok) {
                     if (response.status === 404) {
@@ -123,7 +123,7 @@ const AboutUs = () => {
                                 <div className="author-avatar">IC</div>
                                 <div className="author-info">
                                     <span className="author-name">Ian Chege</span>
-                                    <span className="author-title">Founder & CEO</span>
+                                    <span className="author-title">AI, Philosophy & Leadership Writer</span>
                                 </div>
                             </footer>
                         </blockquote>

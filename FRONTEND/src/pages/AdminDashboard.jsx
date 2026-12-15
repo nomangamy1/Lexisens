@@ -27,7 +27,7 @@ function AdminDashboard() {
                     return;
                 }
 
-                const adminRes = await fetch('http://localhost:5000/api/admin/check-admin', {
+                const adminRes = await fetch('/api/admin/check-admin', {
                     headers: {
                         'Authorization': `Bearer ${token}`
                     }
@@ -116,7 +116,7 @@ function AdminDashboard() {
                         </div>
                         {showProjectForm && (
                             <div className="form-container">
-                                <AdminProjectForm />
+                                <AdminProjectForm onSuccess={() => setShowProjectForm(false)} />
                             </div>
                         )}
                         <div className="management-container">
@@ -136,7 +136,7 @@ function AdminDashboard() {
                         </div>
                         {showBlogForm && (
                             <div className="form-container">
-                                <AdminBlogForm />
+                                <AdminBlogForm onSuccess={() => setShowBlogForm(false)} />
                             </div>
                         )}
                         <div className="management-container">

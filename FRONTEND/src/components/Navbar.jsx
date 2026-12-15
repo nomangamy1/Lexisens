@@ -1,19 +1,24 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from './ThemeContext';
 import './Navbar.css';
 
 function Navbar() {
   const { isDarkMode, toggleTheme } = useTheme();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isBlogsOpen, setIsBlogsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setIsMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname, location.search]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     if (searchTerm.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchTerm)}`);
+      navigate(`/blogs?q=${encodeURIComponent(searchTerm)}`);
       setSearchTerm('');
     }
   };
@@ -26,30 +31,10 @@ function Navbar() {
         </Link>
 
         <ul className="nav-links">
-          <li><Link to="/" className="nav-button">Home</Link></li>
-
-          <li
-            className="dropdown"
-            onTouchStart={() => setIsBlogsOpen(!isBlogsOpen)}
-            onMouseLeave={() => setIsBlogsOpen(false)}
-          >
-            <button
-              className="nav-button dropdown-trigger"
-              onClick={() => setIsBlogsOpen(!isBlogsOpen)}
-            >
-              Blogs <span className="dropdown-arrow">▼</span>
-            </button>
-            {isBlogsOpen && (
-              <div className="dropdown-menu">
-                <Link to="/blogs/tech" className="dropdown-item" onClick={() => setIsBlogsOpen(false)}>Tech Blogs</Link>
-                <Link to="/blogs/business" className="dropdown-item" onClick={() => setIsBlogsOpen(false)}>Business</Link>
-                <Link to="/blogs/lifestyle" className="dropdown-item" onClick={() => setIsBlogsOpen(false)}>Lifestyle</Link>
-              </div>
-            )}
-          </li>
-
-          <li><Link to="/contact" className="nav-button">Contact</Link></li>
-          <li><Link to="/about" className="nav-button">About</Link></li>
+          <li><NavLink to="/" end className={({ isActive }) => `nav-button${isActive ? ' active' : ''}`}>Home</NavLink></li>
+          <li><NavLink to="/blogs" className={({ isActive }) => `nav-button${isActive ? ' active' : ''}`}>Blogs</NavLink></li>
+          <li><NavLink to="/contact" className={({ isActive }) => `nav-button${isActive ? ' active' : ''}`}>Contact</NavLink></li>
+          <li><NavLink to="/about" className={({ isActive }) => `nav-button${isActive ? ' active' : ''}`}>About</NavLink></li>
         </ul>
 
         <div className="nav-right">
@@ -80,11 +65,14 @@ function Navbar() {
         </div>
 
         <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-          <Link to="/" className="mobile-nav-button">Home</Link>
-          <Link to="/blogs" className="mobile-nav-button">Blogs</Link>
-          <Link to="/contact" className="mobile-nav-button">Contact</Link>
-          <Link to="/about" className="mobile-nav-button">About</Link>
+          <NavLink to="/" end className={({ isActive }) => `mobile-nav-button${isActive ? ' active' : ''}`} onClick={() => setIsMenuOpen(false)}>Home</NavLink>
+          <NavLink to="/blogs" className={({ isActive }) => `mobile-nav-button${isActive ? ' active' : ''}`} onClick={() => setIsMenuOpen(false)}>Blogs</NavLink>
+          <NavLink to="/contact" className={({ isActive }) => `mobile-nav-button${isActive ? ' active' : ''}`} onClick={() => setIsMenuOpen(false)}>Contact</NavLink>
+          <NavLink to="/about" className={({ isActive }) => `mobile-nav-button${isActive ? ' active' : ''}`} onClick={() => setIsMenuOpen(false)}>About</NavLink>
           <div className="mobile-auth">
+            <button type="button" className="mobile-theme-toggle" onClick={toggleTheme}>
+              {isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+            </button>
           </div>
         </div>
       </nav>

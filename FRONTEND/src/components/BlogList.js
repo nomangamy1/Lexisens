@@ -2,12 +2,15 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom'; // Import Link for navigation
+import { useSearchParams } from 'react-router-dom';
 import './BlogList.css'; // Create this CSS file for styling
 
 const BlogList = () => {
   const [blogs, setBlogs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchParams] = useSearchParams();
+  const searchQuery = (searchParams.get('q') || '').trim().toLowerCase();
 
   useEffect(() => {
     const fetchBlogs = async () => {
@@ -39,11 +42,27 @@ const BlogList = () => {
     return <div className="blog-list-container"><p>No blog posts found.</p></div>;
   }
 
+  const filteredBlogs = blogs.filter(blog => {
+    if (!searchQuery) return true;
+    return [blog.title, blog.author, blog.category, blog.content]
+      .filter(Boolean)
+      .some(value => value.toLowerCase().includes(searchQuery));
+  });
+
+  if (filteredBlogs.length === 0) {
+    return (
+      <div className="blog-list-container">
+        <h2 className="blog-list-title">Latest Insights and Blogs</h2>
+        <p>No blog posts match "{searchQuery}".</p>
+      </div>
+    );
+  }
+
   return (
     <div className="blog-list-container">
       <h2 className="blog-list-title">Latest Insights and Blogs</h2>
       <div className="blogs-grid">
-        {blogs.map(blog => (
+        {filteredBlogs.map(blog => (
           <div key={blog.id} className="blog-card">
             {blog.image && (
               <div className="blog-card-image-container">

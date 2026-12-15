@@ -90,7 +90,7 @@
 .admin-form-input:focus,
 .admin-form-textarea:focus {
   border-color: hsl(var(--primary));
-  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+  box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.1);
 }
 
 .admin-form-input::placeholder,
@@ -135,7 +135,7 @@
 
 .admin-file-label:hover {
   border-color: hsl(var(--primary));
-  background: hsl(var(--primary) / 0.05);
+  background: rgba(66, 133, 244, 0.05);
 }
 
 .admin-file-upload-icon {
@@ -191,9 +191,9 @@
 }
 
 .admin-new-image {
-  background: hsl(var(--success) / 0.1);
+  background: rgba(52, 168, 83, 0.1);
   color: hsl(var(--success));
-  border: 1px solid hsl(var(--success) / 0.2);
+  border: 1px solid rgba(52, 168, 83, 0.2);
 }
 
 .admin-success-icon {
@@ -211,7 +211,7 @@
   height: 2rem;
   border: none;
   border-radius: 50%;
-  background: hsl(var(--destructive) / 0.1);
+  background: rgba(234, 67, 53, 0.1);
   color: hsl(var(--destructive));
   cursor: pointer;
   transition: var(--transition-smooth);
@@ -239,9 +239,9 @@
 }
 
 .admin-alert-error {
-  background: hsl(var(--destructive) / 0.1);
+  background: rgba(234, 67, 53, 0.1);
   color: hsl(var(--destructive));
-  border: 1px solid hsl(var(--destructive) / 0.2);
+  border: 1px solid rgba(234, 67, 53, 0.2);
 }
 
 .admin-alert-icon {

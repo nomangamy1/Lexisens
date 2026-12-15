@@ -85,3 +85,31 @@
     text-align: center;
     font-weight: bold;
 }
+
+:root[data-theme='dark'] .blog-detail-container {
+  background: #111827;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+}
+
+:root[data-theme='dark'] .blog-detail-title,
+:root[data-theme='dark'] .blog-detail-content {
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .blog-detail-meta,
+:root[data-theme='dark'] .blog-detail-category {
+  color: #cbd5e1;
+  background: #1e293b;
+}
+
+@media (max-width: 768px) {
+  .blog-detail-container {
+    margin: 20px auto;
+    padding: 1rem;
+  }
+
+  .blog-detail-title {
+    font-size: 1.75rem;
+  }
+}

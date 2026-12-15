@@ -1,6 +1,6 @@
-import React, { useState, useEffect,Link } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useParams } from 'react-router-dom'; 
+import { useParams, Link } from 'react-router-dom';
 import './BlogPostDetails.css';
 
 const BlogPostDetail = () => {
@@ -14,7 +14,7 @@ const BlogPostDetail = () => {
       setLoading(true);
       setError(null);
       try {
-        const response = await axios.get(`/api/blog${blogId}`); 
+        const response = await axios.get(`/api/blogs/${blogId}`);
         setBlog(response.data);
       } catch (err) {
         console.error('Error fetching blog post:', err);

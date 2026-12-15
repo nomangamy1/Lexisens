@@ -143,6 +143,19 @@ body {
   box-shadow: var(--shadow-xl);
 }
 
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.cta-secondary {
+  background: transparent;
+  border: 2px solid white;
+  box-shadow: none;
+}
+
 /* Section Styles */
 section {
   padding: var(--spacing-2xl) 0;
@@ -206,7 +219,8 @@ section {
 
 .stakeholders-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: minmax(280px, 560px);
+  justify-content: center;
   gap: var(--spacing-xl);
 }
 
@@ -604,6 +618,43 @@ section {
 .solution-card,
 .service-card {
   animation: fadeInUp 0.6s ease-out;
+}
+
+:root[data-theme='dark'] .mission-section,
+:root[data-theme='dark'] .stakeholders-section,
+:root[data-theme='dark'] .methodology-section,
+:root[data-theme='dark'] .solutions-section,
+:root[data-theme='dark'] .newsletter-section,
+:root[data-theme='dark'] .services-section {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .mission-description h2,
+:root[data-theme='dark'] .Lexisens-methodology-Description h2,
+:root[data-theme='dark'] .section-header h2,
+:root[data-theme='dark'] .solutions-content h2,
+:root[data-theme='dark'] .services-content h2,
+:root[data-theme='dark'] .stakeholder-info h3,
+:root[data-theme='dark'] .solution-card h3,
+:root[data-theme='dark'] .service-card h3 {
+  color: #f8fafc;
+}
+
+:root[data-theme='dark'] .stakeholder-card,
+:root[data-theme='dark'] .solution-card,
+:root[data-theme='dark'] .service-card,
+:root[data-theme='dark'] .contact-content {
+  background: #111827;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+:root[data-theme='dark'] .mission-description p,
+:root[data-theme='dark'] .Lexisens-methodology-Description p,
+:root[data-theme='dark'] .stakeholder-description,
+:root[data-theme='dark'] .contact-content p {
+  color: #cbd5e1;
 }
 
 /* Smooth Scrolling */

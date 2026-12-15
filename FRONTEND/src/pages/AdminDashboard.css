@@ -1,4 +1,4 @@
-* Admin Dashboard Styles */
+/* Admin Dashboard Styles */
 .admin-dashboard {
   min-height: 100vh;
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
@@ -281,5 +281,24 @@
   .form-container,
   .management-container {
     padding: 1rem;
+  }
+
+  .header-content {
+    width: 100%;
+  }
+
+  .logout-button,
+  .action-button {
+    width: 100%;
+  }
+
+  .project-list,
+  .blog-list {
+    padding: 0;
+  }
+
+  .project-item,
+  .blog-card {
+    width: 100%;
   }
 }

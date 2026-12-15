@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './homepage.css';
 
 function Homepage() {
+    const navigate = useNavigate();
     const [solutions, setSolutions] = useState([]);
     const [services, setServices] = useState([]);
     const [loadingSolutions, setLoadingSolutions] = useState(true);
@@ -16,7 +18,7 @@ function Homepage() {
     useEffect(() => {
         const fetchSolutions = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/solutions'); 
+                const response = await fetch('/api/solutions');
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
@@ -36,7 +38,7 @@ function Homepage() {
     useEffect(() => {
         const fetchServices = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/services'); 
+                const response = await fetch('/api/services');
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
@@ -75,12 +77,12 @@ function Homepage() {
         setMessage('');
 
         try {
-            const response = await fetch('http://localhost:5000/api/subscribe', {
+            const response = await fetch('/api/subscribe', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ email }),
+                body: JSON.stringify({ email, endpoint: 'lexisens-newsletter' }),
             });
             const responseData = await response.json();
 
@@ -103,21 +105,11 @@ function Homepage() {
          {
             id: 2,
             name: "Kiplimo.Ian.Chege",
-            role: "Founder & CTO",
+            role: "AI & Machine Learning Writer",
             image: "/ian.jpg",
-            description: "AI specialist and business strategist with deep expertise in Artificial Intelligence and machine learning specifically focusing with Natural Language processing  to provide healthcare and Business solutions.",
-            expertise: [ "Backend Developement","Machine Learning", "Natural Language Processing", "Healthcare Tech", "Business Strategy", "Product Management"]
+            description: "Exploring machine learning and artificial intelligence through responsible practice, philosophical inquiry, and the principles of good leadership.",
+            expertise: ["Machine Learning", "Artificial Intelligence", "Philosophy", "Leadership", "Natural Language Processing", "Ethical Technology"]
         },
-     {
-    id: 1,
-    name: "Brian Mwalish",
-    role: "co-Founder & CEO",
-    image: "/brian.jpg", //  relative path from public folder
-    description: "Experienced software engineer with 4+ years in full-stack development and AI integration. Specializes in scalable application architecture and emerging technologies.",
-    expertise: ["Full-Stack Development", "Graphics Design", "System Architecture", "Cloud Computing"]
-}
-
-       
     ];
 
     return (
@@ -125,14 +117,22 @@ function Homepage() {
             {/* Hero Section */}
             <section className="hero-section">
                 <div className="container">
-                    <h1>Karibu Lexisens......</h1>
-                    <p>Empowering Healthcare, Business & Government with Advanced AI Solutions</p>
-                    <button 
-                        className="cta-button"
-                        onClick={() => window.location.href = "/about"}
-                    >
-                        Discover More
-                    </button>
+                    <h1>Ideas for a thoughtful future.</h1>
+                    <p>Insights on artificial intelligence, machine learning, philosophy, and leadership for people building what comes next.</p>
+                    <div className="hero-actions">
+                        <button
+                            className="cta-button"
+                            onClick={() => navigate('/blogs')}
+                        >
+                            Read the Blog
+                        </button>
+                        <button
+                            className="cta-button cta-secondary"
+                            onClick={() => navigate('/about')}
+                        >
+                            About Lexisens
+                        </button>
+                    </div>
                 </div>
             </section>
 
@@ -141,11 +141,10 @@ function Homepage() {
                 <div className="container">
                     <div className="mission-section-content">
                         <div className="mission-description">
-                            <h2>Our Mission</h2>
-                            <p>At the forefront of AI and software engineering, our mission is to empower healthcare, businesses,
-                                and government sectors by seamlessly integrating advanced AI models into scalable, impactful applications.
-                                We are dedicated to solving real-world problems with innovative,
-                                trustworthy technology that makes a lasting difference worldwide.</p>
+                            <h2>My Mission</h2>
+                            <p>To make artificial intelligence easier to understand, examine its human consequences,
+                                and connect technical progress with philosophy and good leadership.
+                                Lexisens is a place for clear thinking, practical learning, and ideas that serve people.</p>
                         </div>
                         <div className="mission-image-container">
   <img
@@ -163,8 +162,8 @@ function Homepage() {
             <section className="stakeholders-section">
                 <div className="container">
                     <div className="section-header">
-                        <h2>Meet Our Founders</h2>
-                        <p>The visionary leaders driving innovation and excellence at Lexisens</p>
+                        <h2>Meet the Voice Behind Lexisens</h2>
+                        <p>Machine learning, philosophy, and leadership explored through one thoughtful perspective</p>
                     </div>
                     
                     <div className="stakeholders-grid">
@@ -204,13 +203,10 @@ function Homepage() {
                             <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop" alt='Agile Methodology' className='methodology-img' />
                         </div>
                         <div className="Lexisens-methodology-Description">
-                            <h2>Our Methodology</h2>
-                            <p>Lexisens Being a software development start-up company offers a suitable agile environment for its client,
-                                we work hand to hand to ensure that clients collaborate with us,sharing their ideas while we transform it
-                                from a concept to a fully functional product,that meets their needs and expectations.
-                                Our agile methodology ensures that we are flexible and responsive to changes, allowing us to adapt quickly
-                                to evolving requirements and deliver high-quality software solutions efficiently.
-                                We prioritize client satisfaction and strive to build long-term partnerships by delivering exceptional value.
+                            <h2>How I Think</h2>
+                            <p>I approach ideas at the intersection of knowledge and purpose: learn deeply, question assumptions,
+                                test what is useful, and communicate with clarity. Whether the subject is machine learning,
+                                ethics, or leadership, the goal is the same—to turn insight into responsible action.
                             </p>
                         </div>
                     </div>
@@ -222,7 +218,7 @@ function Homepage() {
                 <div className="container">
                     <div className="solutions">
                         <div className="solutions-content">
-                            <h2>Our Solutions</h2>
+                            <h2>Core Interests</h2>
                             {loadingSolutions ? (
                                 <p className="loading">Loading solutions...</p>
                             ) : errorSolutions ? (
@@ -246,7 +242,7 @@ function Homepage() {
                 <div className="container">
                     <div className="services">
                         <div className="services-content">
-                            <h2>Services we Offer</h2>
+                            <h2>What You’ll Find Here</h2>
                             {loadingServices ? (
                                 <p className="loading">Loading services...</p>
                             ) : errorServices ? (
@@ -270,8 +266,8 @@ function Homepage() {
                 <div className="container">
                     <div className="contact">
                         <div className="contact-content">
-                            <h3>Subscribe to our Newsletter</h3>
-                            <p>Stay updated with our latest news and offerings by subscribing to our newsletter.</p>
+                            <h3>Join the Conversation</h3>
+                            <p>Get updates on new AI, philosophy, and leadership ideas published on Lexisens.</p>
                             <form onSubmit={handleSubscribe} className="newsletter-form">
                                 <input
                                     type="email"
