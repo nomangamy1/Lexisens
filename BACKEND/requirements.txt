@@ -35,7 +35,7 @@ pycparser==2.22
 Pygments==2.19.2
 PyJWT==2.10.1
 PyMySQL==1.1.1
-psycopg[binary]==3.2.9
+psycopg[binary]==3.2.10
 python-dotenv==1.1.1
 requests==2.32.4
 rich==13.9.4
