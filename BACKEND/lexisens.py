@@ -1,5 +1,4 @@
 import os 
-import pytest 
 from flask import Flask,jsonify,send_from_directory
 from dotenv import load_dotenv 
 import click
