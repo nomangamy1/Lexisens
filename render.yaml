@@ -1,9 +1,3 @@
-databases:
-  - name: lexisens-db
-    plan: free
-    databaseName: lexisens
-    user: lexisens
-
 services:
   - type: web
     name: lexisens
@@ -19,10 +13,6 @@ services:
         generateValue: true
       - key: JWT_SECRET_KEY
         generateValue: true
-      - key: DATABASE_URL
-        fromDatabase:
-          name: lexisens-db
-          property: connectionString
       - key: LIMITER_STORAGE_URL
         value: memory://
       - key: ADMIN_EMAIL
